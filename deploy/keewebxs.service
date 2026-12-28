@@ -1,0 +1,28 @@
+[Unit]
+Description=KeeWebXS Local Password Manager (Go)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=keewebxs
+Group=keewebxs
+WorkingDirectory=/opt/keewebxs
+ExecStart=/opt/keewebxs/keewebxs
+Restart=on-failure
+RestartSec=3
+
+Environment=HOST=0.0.0.0
+Environment=PORT=3000
+Environment=DATA_DIR=/var/lib/keewebxs
+Environment=GOMEMLIMIT=32MiB
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/keewebxs
+
+[Install]
+WantedBy=multi-user.target

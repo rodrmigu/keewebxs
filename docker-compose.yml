@@ -1,0 +1,15 @@
+services:
+  keewebxs:
+    # Pull pre-built multi-arch image from Docker Hub:
+    image: rodrmigu/keewebxs:alpha
+    # Or build locally instead:
+    # build: .
+    container_name: keewebxs
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - DATA_DIR=/app/data
+    volumes:
+      - ./data:/app/data

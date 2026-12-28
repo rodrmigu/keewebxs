@@ -1,0 +1,9 @@
+node_modules/
+dist/
+bin/
+release/
+.env
+.env.*
+*.log
+data/*
+!data/.gitkeep

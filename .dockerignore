@@ -1,0 +1,16 @@
+node_modules
+dist
+bin
+release
+data
+deploy
+scripts
+Makefile
+.git
+.github
+*.log
+.env
+.env.*
+README.md
+SUMMARY.md
+DEPLOYMENT.md

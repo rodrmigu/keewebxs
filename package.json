@@ -1,0 +1,30 @@
+{
+  "name": "keewebxs",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "go run ./cmd/keewebxs",
+    "build": "vite build",
+    "build:bin": "npm run build && CGO_ENABLED=0 go build -tags embed_dist -trimpath -ldflags=\"-s -w -X main.Version=$npm_package_version\" -o bin/keewebxs ./cmd/keewebxs",
+    "build:linux-amd64": "npm run build && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -tags embed_dist -trimpath -ldflags=\"-s -w -X main.Version=$npm_package_version\" -o bin/keewebxs-linux-amd64 ./cmd/keewebxs",
+    "build:rpi-arm64": "npm run build && CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -tags embed_dist -trimpath -ldflags=\"-s -w -X main.Version=$npm_package_version\" -o bin/keewebxs-linux-arm64 ./cmd/keewebxs",
+    "build:rpi-armv7": "npm run build && CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 go build -tags embed_dist -trimpath -ldflags=\"-s -w -X main.Version=$npm_package_version\" -o bin/keewebxs-linux-armv7 ./cmd/keewebxs",
+    "package:linux-amd64": "bash scripts/package.sh linux-amd64",
+    "package:rpi-arm64": "bash scripts/package.sh rpi-arm64",
+    "package:rpi-armv7": "bash scripts/package.sh rpi-armv7",
+    "package:all": "bash scripts/package.sh all",
+    "start": "./bin/keewebxs",
+    "test": "go test -v ./...",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@mdi/font": "^7.4.47",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^6.0.11",
+    "vite-plugin-vuetify": "^2.1.0",
+    "vue": "^3.5.13",
+    "vuetify": "^3.7.10"
+  }
+}

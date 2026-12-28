@@ -1,0 +1,25 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mono-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+}
+
+/* Smooth safe-area bottom spacing for modern smartphones */
+.safe-bottom-pad {
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+.entry-card {
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.entry-card:active {
+  transform: scale(0.99);
+}
