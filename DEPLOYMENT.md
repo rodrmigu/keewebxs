@@ -96,6 +96,20 @@ git push origin main v0.1.0-alpha.2
 make push-dockerhub
 ```
 
+### Sync Docker Hub Overview (`README.md`)
+
+`make push-dockerhub` automatically syncs `README.md` to the Docker Hub Overview page (`https://hub.docker.com/r/rodrmigu/keewebxs`). To update the Docker Hub Overview on its own (without rebuilding or pushing container images):
+
+```bash
+# Preview the transformed Markdown (rewrites screenshot & doc links to GitHub URLs)
+./scripts/push-dockerhub-readme.sh --dry-run
+
+# Push README.md to Docker Hub using your saved `buildah login` credentials
+make push-dockerhub-readme
+```
+
+*(You can also pass `DOCKERHUB_TOKEN=<your-read-write-pat> make push-dockerhub-readme` without running `buildah login`.)*
+
 ### Verify Pull on Server
 
 ```bash

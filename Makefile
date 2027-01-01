@@ -6,7 +6,7 @@ SERVER_SSH        ?= server
 DOCKERHUB_USER    ?= rodrmigu
 DOCKERHUB_REPO    ?= docker.io/$(DOCKERHUB_USER)/$(IMAGE_NAME)
 
-.PHONY: help version check-version bump test build build-image build-multiarch test-server push-dockerhub tag
+.PHONY: help version check-version bump test build build-image build-multiarch test-server push-dockerhub push-dockerhub-readme tag
 
 help:
 	@echo "KeeWebXS ($(VERSION)) — Available targets:"
@@ -18,7 +18,8 @@ help:
 	@echo "  make build-image             Build local single-arch image (localhost/$(IMAGE_NAME):$(VERSION) & :test)"
 	@echo "  make build-multiarch         Build multi-arch Buildah manifest ($(PLATFORMS))"
 	@echo "  make test-server             Stream localhost/$(IMAGE_NAME):test to $(SERVER_SSH) via SSH"
-	@echo "  make push-dockerhub          Build & push multi-arch manifest + rolling tag to $(DOCKERHUB_REPO)"
+	@echo "  make push-dockerhub          Build & push multi-arch manifest + rolling tag + README to $(DOCKERHUB_REPO)"
+	@echo "  make push-dockerhub-readme   Sync README.md (with GitHub image URLs) to Docker Hub Overview"
 	@echo "  make tag                     Verify clean git tree + version sync and create annotated tag v$(VERSION)"
 
 version:
@@ -95,6 +96,10 @@ push-dockerhub: build-multiarch
 			"localhost/$(IMAGE_NAME):$(VERSION)" \
 			"docker://$(DOCKERHUB_REPO):$$ROLLING_TAG"; \
 	fi
+	@$(MAKE) push-dockerhub-readme
+
+push-dockerhub-readme:
+	DOCKERHUB_USER="$(DOCKERHUB_USER)" IMAGE_NAME="$(IMAGE_NAME)" ./scripts/push-dockerhub-readme.sh
 
 tag: check-version
 	@if [ -n "$$(git status --porcelain)" ]; then \
