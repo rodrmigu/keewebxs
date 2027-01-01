@@ -4,6 +4,7 @@ bin
 release
 data
 deploy
+docs
 scripts
 Makefile
 .git

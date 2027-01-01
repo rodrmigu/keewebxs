@@ -2,11 +2,69 @@
 
 **KeeWebXS** brings together the clean, mobile-friendly web experience inspired by **Vaultwarden** and the simplicity of **KeePass (`.kdbx`)** — a lightweight, 100% offline local-network password manager with no database server required.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/desktop-vault-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/desktop-vault-light.webp">
+    <img alt="KeeWebXS Desktop Vault View" src="docs/screenshots/desktop-vault-dark.webp" width="900">
+  </picture>
+</p>
+
 ### Goals & Highlights
 - **Simple `.kdbx` Storage:** Standard KeePass KDBX 4 (Argon2id/Argon2d) & 3.1 vault files in a plain `data/` folder — easy to back up and compatible with KeePassXC / KeePassDX.
 - **Tiny Footprint:** Single ~12 MB static **Go** binary (with embedded Vue 3 + Vuetify 3 UI) and `FROM scratch` Docker image.
 - **100% Offline LAN:** All icons, fonts, and the passphrase wordlist are bundled locally — no internet access or external CDNs needed.
 - **Built-in Essentials:** Password & passphrase generator with global rules, folder rename/delete, smart import (`.kdbx`, VaultWarden `.json`, `.csv`), encrypted Protected JSON export/import, and optional built-in TLS 1.3.
+
+### Mobile Experience
+
+<p align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="docs/screenshots/mobile-unlock.webp" width="195" alt="Unlock Vault"><br>
+        <sub><b>Unlock Vault</b></sub>
+      </td>
+      <td align="center">
+        <img src="docs/screenshots/mobile-list.webp" width="195" alt="Vault List"><br>
+        <sub><b>Vault List</b></sub>
+      </td>
+      <td align="center">
+        <img src="docs/screenshots/mobile-detail.webp" width="195" alt="Entry Details"><br>
+        <sub><b>Entry Details</b></sub>
+      </td>
+      <td align="center">
+        <img src="docs/screenshots/mobile-generator.webp" width="195" alt="Password Generator"><br>
+        <sub><b>Password Generator</b></sub>
+      </td>
+    </tr>
+  </table>
+</p>
+
+<details>
+<summary><b>More screenshots</b> (Light theme, Import & Configuration)</summary>
+<br>
+<p align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="docs/screenshots/desktop-vault-light.webp" width="420" alt="Desktop Light Theme"><br>
+        <sub><b>Light Theme</b></sub>
+      </td>
+      <td align="center">
+        <img src="docs/screenshots/desktop-config.webp" width="420" alt="Configuration & Security"><br>
+        <sub><b>Configuration & Security</b></sub>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center">
+        <img src="docs/screenshots/desktop-import.webp" width="420" alt="Import Vault"><br>
+        <sub><b>Import (.kdbx, VaultWarden JSON, Protected JSON, CSV)</b></sub>
+      </td>
+    </tr>
+  </table>
+</p>
+</details>
 
 ---
 
